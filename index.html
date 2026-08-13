@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joymiz Cover Letter Generator</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#f1f5f9;color:#1e293b;line-height:1.6}
+nav{background:#0f172a;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+nav .brand{color:#fff;font-size:1.25rem;font-weight:700;text-decoration:none}
+nav .brand span{color:#3b82f6}
+nav .links{display:flex;gap:16px;align-items:center}
+nav .links a{color:#cbd5e1;text-decoration:none;font-size:.875rem;transition:color .2s}
+nav .links a:hover{color:#fff}
+.badge{background:#2563eb;color:#fff;font-size:.65rem;padding:2px 7px;border-radius:9999px;text-transform:uppercase;letter-spacing:.5px;vertical-align:middle}
+header{background:linear-gradient(135deg,#2563eb 0%,#1e40af 100%);color:#fff;padding:48px 24px;text-align:center}
+header h1{font-size:2.25rem;margin-bottom:8px}
+header p{opacity:.9;max-width:600px;margin:0 auto;font-size:1.05rem}
+.tool-bar{background:#fff;border-bottom:1px solid #e2e8f0;padding:12px 24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+.tool-bar label{font-weight:600;font-size:.875rem;color:#334155}
+.tool-bar select{padding:8px 14px;border:2px solid #cbd5e1;border-radius:8px;font-size:.875rem;background:#fff;cursor:pointer;transition:border .2s}
+.tool-bar select:focus{outline:none;border-color:#2563eb}
+.tool-bar .btn-dl{background:#2563eb;color:#fff;border:none;padding:8px 20px;border-radius:8px;cursor:pointer;font-size:.875rem;font-weight:600;transition:background .2s}
+.tool-bar .btn-dl:hover{background:#1d4ed8}
+.container{max-width:1400px;margin:0 auto;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+@media(max-width:900px){.container{grid-template-columns:1fr}}
+.form-panel{background:#fff;border-radius:12px;padding:24px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.form-panel h2{font-size:1.15rem;color:#0f172a;margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid #e2e8f0}
+.field{margin-bottom:18px}
+.field label{display:block;font-weight:600;font-size:.875rem;color:#334155;margin-bottom:5px}
+.field input,.field textarea{width:100%;padding:10px 14px;border:2px solid #e2e8f0;border-radius:8px;font-size:.9375rem;font-family:inherit;transition:border .2s,box-shadow .2s;background:#f8fafc}
+.field input:focus,.field textarea:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.15);background:#fff}
+.field textarea{resize:vertical;min-height:90px}
+.field .hint{font-size:.78rem;color:#64748b;margin-top:4px;line-height:1.5}
+.field .hint strong{color:#475569}
+.field .example-btn{display:inline-block;margin-top:6px;padding:4px 10px;font-size:.75rem;background:#eff6ff;color:#2563eb;border:1px solid #bfdbfe;border-radius:6px;cursor:pointer;font-weight:600;transition:all .2s}
+.field .example-btn:hover{background:#2563eb;color:#fff;border-color:#2563eb}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+.preview-panel{position:sticky;top:70px}
+.preview-label{font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:1px;color:#64748b;margin-bottom:8px}
+.preview-paper{background:#fff;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.12);padding:48px 44px;min-height:700px;border:1px solid #e2e8f0;transition:all .3s}
+.preview-paper.template-professional{font-family:'Georgia','Times New Roman',serif}
+.preview-paper.template-modern{font-family:system-ui,-apple-system,sans-serif}
+.preview-paper.template-creative{font-family:system-ui,-apple-system,sans-serif}
+.template-professional .p-date{text-align:right;color:#475569;font-size:.9rem;margin-bottom:24px}
+.template-professional .p-contact{margin-bottom:20px;font-size:.9rem;color:#334155;line-height:1.8}
+.template-professional .p-greeting{font-size:1rem;margin-bottom:16px;color:#1e293b}
+.template-professional .p-body p{font-size:.95rem;margin-bottom:14px;color:#1e293b;text-align:justify}
+.template-professional .p-closing{margin-top:24px;font-size:.95rem;color:#1e293b}
+.template-professional .p-sign{margin-top:40px;font-size:.95rem;font-weight:600;color:#0f172a}
+.template-professional .p-name{font-size:1.4rem;color:#0f172a;margin-bottom:4px;border-bottom:2px solid #0f172a;padding-bottom:4px;display:inline-block}
+.template-professional .p-sub{font-size:.85rem;color:#64748b;margin-top:2px}
+.template-modern .p-date{text-align:right;color:#2563eb;font-size:.9rem;margin-bottom:24px;font-weight:600}
+.template-modern .p-contact{margin-bottom:20px;font-size:.9rem;color:#475569;line-height:1.8}
+.template-modern .p-greeting{font-size:1rem;margin-bottom:16px;color:#1e293b}
+.template-modern .p-body p{font-size:.95rem;margin-bottom:14px;color:#334155;line-height:1.8}
+.template-modern .p-closing{margin-top:24px;font-size:.95rem;color:#1e293b}
+.template-modern .p-sign{margin-top:40px;font-size:.95rem;font-weight:600;color:#2563eb}
+.template-modern .p-name{font-size:1.4rem;color:#2563eb;margin-bottom:4px;border-bottom:3px solid #2563eb;padding-bottom:4px;display:inline-block}
+.template-modern .p-sub{font-size:.85rem;color:#64748b;margin-top:2px}
+.template-creative .p-header-creative{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:28px 32px;border-radius:8px;margin-bottom:28px}
+.template-creative .p-header-creative .p-name{font-size:1.6rem;font-weight:800;margin-bottom:4px;border:none;padding:0;display:block;color:#fff}
+.template-creative .p-header-creative .p-sub{color:#e0e7ff;font-size:.9rem;margin-top:0}
+.template-creative .p-header-creative .p-contact{color:#e0e7ff;font-size:.85rem;margin:0;line-height:1.6}
+.template-creative .p-date{text-align:right;color:#7c3aed;font-size:.85rem;margin-bottom:20px;font-weight:600}
+.template-creative .p-greeting{font-size:1rem;margin-bottom:16px;color:#1e293b;font-weight:600}
+.template-creative .p-body p{font-size:.95rem;margin-bottom:14px;color:#334155;line-height:1.8}
+.template-creative .p-closing{margin-top:24px;font-size:.95rem;color:#1e293b}
+.template-creative .p-sign{margin-top:40px;font-size:.95rem;font-weight:700;color:#7c3aed}
+.template-creative .p-sign::before{content:'';display:block;width:60px;height:4px;background:linear-gradient(90deg,#2563eb,#7c3aed);border-radius:2px;margin-bottom:12px}
+.empty-note{color:#94a3b8;font-style:italic;font-size:.9rem}
+.empty-note strong{color:#64748b}
+footer{background:#0f172a;color:#cbd5e1;padding:40px 24px;margin-top:48px}
+.footer-inner{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px}
+.footer-col h4{color:#fff;font-size:.95rem;margin-bottom:12px}
+.footer-col a{display:block;color:#94a3b8;text-decoration:none;font-size:.85rem;padding:3px 0;transition:color .2s}
+.footer-col a:hover{color:#60a5fa}
+.footer-bottom{text-align:center;margin-top:24px;padding-top:20px;border-top:1px solid #1e293b;font-size:.8rem;color:#475569}
+.section-divider{border:none;border-top:1px solid #e2e8f0;margin:20px 0}
+.btn-clear{background:#fee2e2;color:#b91c1c;border:1px solid #fecaca;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:.8rem;font-weight:600;transition:all .2s}
+.btn-clear:hover{background:#b91c1c;color:#fff}
+.tool-bar .actions{display:flex;gap:8px;align-items:center}
+@media print{
+  nav,header,tool-bar,.form-panel,.footer-bottom,footer{display:none !important}
+  .container{display:block !important;padding:0 !important;max-width:100% !important}
+  .preview-panel{position:static !important;box-shadow:none !important}
+  .preview-paper{box-shadow:none !important;border:none !important;padding:36px !important;min-height:auto !important}
+  .preview-label{display:none !important}
+  body{background:#fff !important}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="https://joymiz.com" class="brand">Joy<span>miz</span></a>
+  <div class="links">
+    <a href="/products">Products</a>
+    <a href="/blog">Blog</a>
+    <a href="/about">About</a>
+    <a href="https://joymiz.com">Home</a>
+  </div>
+</nav>
+
+<header>
+  <h1>Joymiz Cover Letter Generator</h1>
+  <p>Create a polished, professional cover letter in minutes. Free — no sign-up required.</p>
+</header>
+
+<div class="tool-bar">
+  <label for="template-select">Template:</label>
+  <select id="template-select">
+    <option value="professional">Professional</option>
+    <option value="modern">Modern</option>
+    <option value="creative">Creative</option>
+  </select>
+  <div class="actions">
+    <button class="btn-dl" onclick="window.print()" title="Download or print your cover letter as PDF">⬇ Download PDF</button>
+    <button class="btn-clear" onclick="clearAll()" title="Clear all fields">Clear All</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- FORM PANEL -->
+  <div class="form-panel">
+    <h2>Your Information</h2>
+
+    <div class="row">
+      <div class="field">
+        <label for="f-name">Your Name</label>
+        <input id="f-name" type="text" placeholder="e.g. Jane Doe" oninput="updatePreview()">
+        <div class="hint">Use your full professional name as it appears on your resume.</div>
+      </div>
+      <div class="field">
+        <label for="f-email">Email</label>
+        <input id="f-email" type="email" placeholder="e.g. jane@email.com" oninput="updatePreview()">
+        <div class="hint">Use a professional email address.</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="f-phone">Phone</label>
+        <input id="f-phone" type="tel" placeholder="e.g. (555) 123-4567" oninput="updatePreview()">
+        <div class="hint">Include area code. Use a number you answer regularly.</div>
+      </div>
+      <div class="field">
+        <label for="f-date">Date</label>
+        <input id="f-date" type="date" oninput="updatePreview()">
+        <div class="hint">Today's date is auto-filled. You can change it if needed.</div>
+      </div>
+    </div>
+
+    <hr class="section-divider">
+    <h2>Recipient Information</h2>
+
+    <div class="row">
+      <div class="field">
+        <label for="f-company">Company Name</label>
+        <input id="f-company" type="text" placeholder="e.g. Acme Corp" oninput="updatePreview()">
+        <div class="hint">Double-check the official company name on their website.</div>
+      </div>
+      <div class="field">
+        <label for="f-manager">Hiring Manager</label>
+        <input id="f-manager" type="text" placeholder="e.g. Ms. Smith" oninput="updatePreview()">
+        <div class="hint">Address it to a specific person when possible — avoid "To Whom It May Concern."</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="f-position">Position Applied For</label>
+      <input id="f-position" type="text" placeholder="e.g. Senior Software Engineer" oninput="updatePreview()">
+      <div class="hint">Match the exact job title from the posting for ATS optimization.</div>
+    </div>
+
+    <hr class="section-divider">
+    <h2>Letter Content</h2>
+
+    <div class="field">
+      <label for="f-opening">Opening Paragraph</label>
+      <textarea id="f-opening" rows="4" placeholder="State the position you're applying for and why you're excited about it..." oninput="updatePreview()"></textarea>
+      <div class="hint"><strong>Tip:</strong> Mention the specific role and one compelling reason you're drawn to this company.</div>
+      <button class="example-btn" onclick="fillExample('opening')">💡 Show Example</button>
+    </div>
+
+    <div class="field">
+      <label for="f-body1">Body Paragraph 1</label>
+      <textarea id="f-body1" rows="5" placeholder="Highlight your most relevant experience and key accomplishments..." oninput="updatePreview()"></textarea>
+      <div class="hint"><strong>Tip:</strong> Use 2–3 quantifiable achievements that directly match the job requirements.</div>
+      <button class="example-btn" onclick="fillExample('body1')">💡 Show Example</button>
+    </div>
+
+    <div class="field">
+      <label for="f-body2">Body Paragraph 2</label>
+      <textarea id="f-body2" rows="5" placeholder="Explain why you're a great cultural fit and what unique value you bring..." oninput="updatePreview()"></textarea>
+      <div class="hint"><strong>Tip:</strong> Connect your values or soft skills to the company's mission or culture.</div>
+      <button class="example-btn" onclick="fillExample('body2')">💡 Show Example</button>
+    </div>
+
+    <div class="field">
+      <label for="f-closing">Closing Paragraph</label>
+      <textarea id="f-closing" rows="3" placeholder="Express enthusiasm and include a call to action..." oninput="updatePreview()"></textarea>
+      <div class="hint"><strong>Tip:</strong> Reaffirm your interest, mention availability for an interview, and thank them.</div>
+      <button class="example-btn" onclick="fillExample('closing')">💡 Show Example</button>
+    </div>
+  </div>
+
+  <!-- PREVIEW PANEL -->
+  <div class="preview-panel">
+    <div class="preview-label">Live Preview</div>
+    <div id="preview-paper" class="preview-paper template-professional" id="preview-paper"></div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>Joymiz Tools</h4>
+      <a href="/products/joymiz-resume">Resume Builder</a>
+      <a href="/products/joymiz-cover-letter">Cover Letter Generator</a>
+      <a href="/products/joymiz-resume-review">Resume Review</a>
+      <a href="/products/joymiz-interview-prep">Interview Prep</a>
+      <a href="/products/joymiz-salary-negotiator">Salary Negotiator</a>
+    </div>
+    <div class="footer-col">
+      <h4>Free Resources</h4>
+      <a href="/blog">Career Advice Blog</a>
+      <a href="/templates">Template Library</a>
+      <a href="/guides">Job Search Guides</a>
+      <a href="/faq">FAQ</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="/about">About Joymiz</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/contact">Contact Us</a>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <a href="https://twitter.com/joabormiz" target="_blank" rel="noopener">Twitter / X</a>
+      <a href="https://linkedin.com/company/joymiz" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:hello@joymiz.com">hello@joymiz.com</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 Joymiz. All rights reserved. Built to help you land the job you deserve.
+  </div>
+</footer>
+
+<script>
+const examples={
+  opening:"I am writing to express my strong interest in the [Position] role at [Company]. With a deep passion for [industry/field] and a proven track record of [key achievement], I am excited about the opportunity to contribute to your team's continued success. [Company]'s commitment to [company value/mission] resonates strongly with my professional goals, and I am eager to bring my skills in [relevant skill] to drive meaningful results.",
+  body1:"In my most recent role at [Previous Company], I [specific accomplishment with metrics]. For example, I led a cross-functional initiative that resulted in a [X]% improvement in [metric], while managing a team of [number] professionals. My expertise in [technical/functional skill] enabled me to [action] and deliver [tangible outcome]. These experiences have sharpened my ability to [relevant competency] in fast-paced, results-driven environments.",
+  body2:"Beyond my technical qualifications, I pride myself on being a [soft skill] collaborator who thrives in environments that value [company culture trait]. I was particularly drawn to [Company] because of [specific company initiative, product, or value]. I believe my background in [unique skill or perspective] would allow me to contribute not only to the team's objectives but also to the broader mission of [company mission statement element].",
+  closing:"I would welcome the opportunity to discuss how my experience and enthusiasm can contribute to [Company]'s goals. I am available for an interview at your earliest convenience and can be reached at [phone] or [email]. Thank you for considering my application — I look forward to the possibility of contributing to your team."
+};
+
+function fillExample(id){
+  const ta=document.getElementById('f-'+id);
+  if(!ta.value.trim()){
+    ta.value=examples[id];
+    ta.style.borderColor='#22c55e';
+    setTimeout(()=>{ta.style.borderColor='';},1000);
+    updatePreview();
+  }
+}
+
+function updatePreview(){
+  const name=document.getElementById('f-name').value.trim();
+  const email=document.getElementById('f-email').value.trim();
+  const phone=document.getElementById('f-phone').value.trim();
+  const date=document.getElementById('f-date').value;
+  const company=document.getElementById('f-company').value.trim();
+  const manager=document.getElementById('f-manager').value.trim();
+  const position=document.getElementById('f-position').value.trim();
+  const opening=document.getElementById('f-opening').value.trim();
+  const body1=document.getElementById('f-body1').value.trim();
+  const body2=document.getElementById('f-body2').value.trim();
+  const closing=document.getElementById('f-closing').value.trim();
+
+  const formattedDate=date?new Date(date+'T00:00:00').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}):'';
+
+  const hasAny=name||email||phone||company||manager||position||opening||body1||body2||closing;
+
+  let html='';
+
+  if(!hasAny){
+    html='<p class="empty-note"><strong>Your cover letter preview will appear here.</strong><br><br>Start filling in the fields on the left and watch your letter come to life in real time.<br><br><strong>Quick start:</strong> Click the "Show Example" buttons for ready-made paragraph suggestions.</p>';
+  }else{
+    const contact=(name||email||phone)?'<div class="p-contact">'+
+      (name?'<div><strong>'+esc(name)+'</strong></div>':'')+
+      (email?'<div>'+esc(email)+'</div>':'')+
+      (phone?'<div>'+esc(phone)+'</div>':'')+
+      '</div>':'';
+
+    const greet=(manager||company)?'<div class="p-greeting">Dear '+esc(manager||'Hiring Manager')+(company?' at '+esc(company):'')+','+'</div>':'<div class="p-greeting">Dear Hiring Manager,</div>';
+
+    let bodyHtml='';
+    const paragraphs=[
+      {val:opening,id:'opening'},
+      {val:body1,id:'body1'},
+      {val:body2,id:'body2'}
+    ];
+    paragraphs.forEach(p=>{
+      if(p.val){
+        bodyHtml+='<p>'+formatText(p.val)+'</p>';
+      }
+    });
+
+    let closeHtml='';
+    if(closing){
+      closeHtml='<div class="p-closing">'+formatText(closing)+'</div>';
+    }
+
+    let signatureHtml='';
+    if(name){
+      signatureHtml='<div class="p-sign">Sincerely,<div class="p-name">'+esc(name)+'</div>'+
+        (position?'<div class="p-sub">'+esc(position)+'</div>':'')+
+        '</div>';
+    }
+
+    // Build template-specific
+    const tmpl=document.getElementById('template-select').value;
+    const paper=document.getElementById('preview-paper');
+    paper.className='preview-paper template-'+tmpl;
+
+    if(tmpl==='creative'){
+      html='<div class="p-header-creative">'+
+        '<div class="p-name">'+esc(name||'Your Name')+'</div>'+
+        '<div class="p-sub">'+esc(position||'Position Title')+'</div>'+
+        '<div class="p-contact">'+
+          (email?'<span>'+esc(email)+'</span>':'')+
+          (email&&phone?' · ':'')+
+          (phone?'<span>'+esc(phone)+'</span>':'')+
+        '</div>'+
+        '</div>'+
+        (formattedDate?'<div class="p-date">'+formattedDate+'</div>':'')+
+        greet+bodyHtml+closeHtml+signatureHtml;
+    }else{
+      html=(formattedDate?'<div class="p-date">'+formattedDate+'</div>':'')+
+        contact+greet+bodyHtml+closeHtml+signatureHtml;
+    }
+  }
+
+  document.getElementById('preview-paper').innerHTML=html;
+}
+
+function formatText(t){
+  return esc(t).replace(/\n/g,'<br>');
+}
+
+function esc(s){
+  const d=document.createElement('div');
+  d.textContent=s;
+  return d.innerHTML;
+}
+
+function clearAll(){
+  ['f-name','f-email','f-phone','f-company','f-manager','f-position','f-opening','f-body1','f-body2','f-closing'].forEach(id=>{
+    document.getElementById(id).value='';
+  });
+  document.getElementById('f-date').value=new Date().toISOString().slice(0,10);
+  updatePreview();
+}
+
+document.getElementById('template-select').addEventListener('change',updatePreview);
+
+document.getElementById('f-date').value=new Date().toISOString().slice(0,10);
+
+updatePreview();
+</script>
+
+</body>
+</html>
